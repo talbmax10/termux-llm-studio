@@ -1,0 +1,8 @@
+# Build output (llama.cpp source + compiled binaries)
+llama.cpp/
+
+# Downloaded models — fetched by `llmctl download`, never committed
+*.gguf
+
+# Local server state (PID, logs, saved config)
+.cache/

@@ -1,0 +1,11 @@
+# Hermes Agent / Local OpenAI Bridge Configuration
+model:
+  provider: openai
+  base_url: http://127.0.0.1:8080/v1
+  api_key: sk-local-termux
+  name: Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf
+  context_length: 65536
+  temperature: 0.6
+
+# Optional: Route through OmniRoute / local proxy on port 8090
+# base_url: http://127.0.0.1:8090/v1

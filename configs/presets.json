@@ -1,0 +1,58 @@
+{
+    "profiles": {
+        "compact_6gb": {
+            "batch_size": 256,
+            "ctx_size": 8192,
+            "description": "Lightweight profile for 6GB RAM devices running 3B-4B models",
+            "env": {
+                "OMP_NUM_THREADS": "4"
+            },
+            "kv_cache": "f16",
+            "threads": 4,
+            "ubatch_size": 64
+        },
+        "flagship_12gb_moe": {
+            "batch_size": 128,
+            "ctx_size": 65536,
+            "description": "Optimized for 12GB RAM flagships (e.g., Galaxy S25 Ultra) running 30B-35B MoE models",
+            "env": {
+                "OMP_NUM_THREADS": "6"
+            },
+            "kv_cache": "q8_0",
+            "notes": "Stock llama.cpp build: no MoE pager exists. Large MoE models run via mmap + q8_0 KV cache + small ubatch. See docs/BENCHMARKS.md for the optional smolmaxxing patched-build route.",
+            "threads": 6,
+            "ubatch_size": 16
+        },
+        "midrange_8gb": {
+            "batch_size": 256,
+            "ctx_size": 16384,
+            "description": "Balanced profile for 8GB RAM devices running 7B-9B Q4_K_M models",
+            "env": {
+                "OMP_NUM_THREADS": "6"
+            },
+            "kv_cache": "f16",
+            "threads": 6,
+            "ubatch_size": 64
+        },
+        "pager_12gb_moe": {
+            "batch_size": 64,
+            "ctx_size": 1024,
+            "description": "Experimental MoE pager profile for 12GB flagships (Galaxy S25 Ultra) running Qwen3.6-35B-A3B from the experts-last phone file",
+            "engine": "smolmaxxing eb88dd2 (llama.cpp v0.8.0 + llama.cpp-v0.8.0-tvbox.patch)",
+            "env": {
+                "GGML_MOE_BIAS": "0.005",
+                "GGML_MOE_PAGER": "1",
+                "GGML_MOE_POOL": "80",
+                "GGML_MOE_PREFETCH_AHEAD": "2",
+                "GGML_MOE_PREFETCH_K": "8",
+                "GGML_MOE_READERS": "8",
+                "GGML_REPACK_CACHE": "~/.termux-llm-studio/cache/q36f"
+            },
+            "kv_cache": "q8_0",
+            "model_file": "q36-q2-full.gguf",
+            "notes": "Experimental, third-party (MIT, hyperionaidev/smolmaxxing). Values from docs/phone.md at eb88dd2, measured on a OnePlus Nord CE 2 (7.4 GB RAM): 4.9 tok/s exact routing, 5.7 tok/s at bias 0.005. ctx_size 1024 is the documented working value; raise with 'llmctl ctx <n>' and re-measure before relying on larger contexts. Requires the pager engine (scripts/build_pager_engine.sh), the phone file (llmctl download, option 5) and the repack cache (scripts/build_repack_cache.sh).",
+            "threads": 2,
+            "ubatch_size": 4
+        }
+    }
+}
