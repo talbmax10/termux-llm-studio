@@ -1,0 +1,41 @@
+name: Benchmark report
+about: Share measured speed/RAM numbers from your phone
+title: "[benchmark] <device> — <tok/s>"
+labels: ["benchmark"]
+body:
+  - type: input
+    id: device
+    attributes: {label: Device model, placeholder: "Galaxy S25 Ultra"}
+    validations: {required: true}
+  - type: input
+    id: soc
+    attributes: {label: SoC / RAM, placeholder: "Snapdragon 8 Elite / 12 GB"}
+    validations: {required: true}
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      options: [pager, stock]
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes: {label: Model file, placeholder: "q36-q2-full.gguf"}
+    validations: {required: true}
+  - type: input
+    id: ctx
+    attributes: {label: Context size, placeholder: "262144"}
+  - type: input
+    id: decode
+    attributes: {label: Decode tok/s, placeholder: "20.74"}
+    validations: {required: true}
+  - type: input
+    id: ttft
+    attributes: {label: TTFT (s), placeholder: "1.13"}
+  - type: input
+    id: ram
+    attributes: {label: RAM VmRSS (GB), placeholder: "4.9"}
+  - type: textarea
+    id: log
+    attributes:
+      label: Raw llama-server log excerpt
+      description: Paste the print_timing lines so the numbers are verifiable.

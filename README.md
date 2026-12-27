@@ -4,7 +4,7 @@
 
 **Turn your Android smartphone into a high-performance, offline AI inference server & autonomous agent hub.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Lint](https://github.com/talbmax10/termux-llm-studio/actions/workflows/lint.yml/badge.svg)](https://github.com/talbmax10/termux-llm-studio/actions/workflows/lint.yml)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Termux-3DDC84?logo=android&logoColor=white)](https://termux.dev)
 [![Engine](https://img.shields.io/badge/Engine-llama.cpp-orange)](https://github.com/ggml-org/llama.cpp)
 [![API](https://img.shields.io/badge/API-OpenAI%20Compatible-black)](#ecosystem--supported-clients)
@@ -18,6 +18,24 @@
 </div>
 
 ---
+
+
+![Termux LLM Studio demo](assets/demo.gif)
+
+*Illustrative simulation of the on-device flow. Measured numbers below; raw server log in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).*
+
+## 📊 Measured on a real phone
+
+Galaxy S25 Ultra, Qwen3.6-35B-A3B (`q36-q2-full.gguf`, experts-last phone file),
+llama-server with the MoE pager engine, 2 threads, warm cache, 128 generated tokens:
+
+| Context | Decode | TTFT | Prompt eval |
+|---|---|---|---|
+| 262,144 (256K) | **20.74 tok/s** | 1.13 s | 19.57 tok/s |
+
+![Raw llama-server log on Galaxy S25 Ultra](assets/benchmark-s25-ultra.png)
+
+*Raw `llama-server` log from the author's S25 Ultra (2026-12-27): `eval time = 6124.27 ms / 128 tokens (48.22 ms per token, 20.74 tokens per second)`. Cold-cache warmup run measured 14.17 tok/s; the table is the warm run. Measured on the author's live setup — the one-line installer builds the same pinned engines but has not yet been re-measured end-to-end.*
 
 ## ✨ Key Features
 
@@ -36,6 +54,16 @@ Open **Termux** on your Android device and run:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/talbmax10/termux-llm-studio/main/install.sh | bash
+```
+
+**Prefer to inspect before running?** Manual install:
+
+```bash
+pkg install git
+git clone https://github.com/talbmax10/termux-llm-studio.git
+cd termux-llm-studio
+less install.sh        # read it first
+bash install.sh        # or: bash install.sh pager
 ```
 
 Once installed, download a model and launch the server:

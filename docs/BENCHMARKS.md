@@ -62,3 +62,24 @@ S25 Ultra, so these are a floor, not a prediction:
 > raising it with `llmctl ctx` is supported but unmeasured — re-measure
 > before relying on it, and do not compare these numbers with the stock
 > table above (different engine, file layout, and setup).
+
+
+## Author's S25 Ultra — live server measurement (2026-12-27)
+
+`llama-server` (MoE pager engine) serving `q36-q2-full.gguf` on a Galaxy
+S25 Ultra, 2 threads, context slot 262,144, warm repack cache. Streaming
+chat request, 22 prompt tokens, 128 generated tokens, measured both
+client-side and in the server log (identical result):
+
+| Metric | Value |
+|---|---|
+| Decode | **20.74 tok/s** (48.22 ms/token) |
+| TTFT | 1.13 s |
+| Prompt eval | 19.57 tok/s |
+| Sustained (last 3 s) | 20.42 tok/s |
+| Cold-cache warmup decode | 14.17 tok/s |
+
+Raw log screenshot: [`assets/benchmark-s25-ultra.png`](../assets/benchmark-s25-ultra.png).
+Note: measured on the author's live setup; the installer builds the same
+pinned engines (llama.cpp v0.8.0 + smolmaxxing `eb88dd2`) but an
+end-to-end installer re-measurement is still pending.
