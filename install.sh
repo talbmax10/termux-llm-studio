@@ -42,20 +42,32 @@ chmod +x "$INSTALL_DIR/scripts/"*.sh
 echo -e "${BLUE}[3/5] Linking 'llmctl' to PATH...${NC}"
 ln -sf "$INSTALL_DIR/bin/llmctl" "$BIN_DIR/llmctl"
 
-echo -e "${BLUE}[4/5] Building llama.cpp inference engine...${NC}"
-bash "$INSTALL_DIR/scripts/build_engine.sh"
-
-if [ "${1:-}" = "pager" ]; then
-    echo -e "${BLUE}[4b/5] Building experimental pager engine (smolmaxxing eb88dd2)...${NC}"
-    echo -e "${YELLOW}    This takes a long time on a phone (expect 30-60 minutes).${NC}"
-    bash "$INSTALL_DIR/scripts/build_pager_engine.sh"
-fi
-
-echo -e "${BLUE}[5/5] Creating workspace directories...${NC}"
+echo -e "${BLUE}[4/5] Creating workspace directories...${NC}"
 mkdir -p "$HOME/llm-models" "$HOME/.cache/termux-llm-studio" "$INSTALL_DIR/cache"
 
+echo -e "${BLUE}[5/5] Building llama.cpp inference engine...${NC}"
+bash "$INSTALL_DIR/scripts/build_engine.sh"
+
+# The pager is experimental and opt-in: if its build fails, keep the working
+# stock installation instead of aborting with a half-finished setup.
+PAGER_FAILED=0
+if [ "${1:-}" = "pager" ]; then
+    echo -e "${BLUE}[5b/5] Building experimental pager engine (smolmaxxing eb88dd2)...${NC}"
+    echo -e "${YELLOW}    This takes a long time on a phone (expect 30-60 minutes).${NC}"
+    if ! bash "$INSTALL_DIR/scripts/build_pager_engine.sh"; then
+        PAGER_FAILED=1
+        echo -e "${RED}[!] Pager engine build failed.${NC}"
+        echo -e "${YELLOW}    The stock engine above is installed and usable: llmctl start${NC}"
+        echo -e "${YELLOW}    To retry the pager later, re-run: bash install.sh pager${NC}"
+    fi
+fi
+
 echo -e "${GREEN}=====================================================${NC}"
-echo -e "${GREEN} Installation Complete!                              ${NC}"
+if [ "$PAGER_FAILED" = "1" ]; then
+    echo -e "${YELLOW} Installation Complete (stock engine only — pager failed, see above)${NC}"
+else
+    echo -e "${GREEN} Installation Complete!                              ${NC}"
+fi
 echo -e "${GREEN}=====================================================${NC}"
 echo -e "Next steps:"
 echo -e "  1. Download a model:  ${YELLOW}llmctl download${NC}"
